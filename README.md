@@ -46,12 +46,16 @@ Reference: https://owasp.org/Top10/A04_2021-Cryptographic_Failures/
 1. Browsed to the target page and opened DevTools (F12) → **Network** tab.
 2. Submitted a test message and observed the POST to `process.php` carrying a
    Base64 `data` parameter (ciphertext) and an `iv` parameter.
+
+   ![Network tab showing encrypted data and iv parameters](images/01-network-tab.png)
 3. Viewed the page source and found the client-side JavaScript that encrypts the
    message **before** sending it — including the hardcoded AES key:
 
    ```
    encryptionKey = "1234567890123456"   // 16 bytes = AES-128
    ```
+
+   ![Page source showing the hardcoded encryption key in client-side JavaScript](images/02-hardcoded-key.png)
 
 4. The server hosts a candidate wordlist at:
    `http://bcts.thm/labs/lab3/wordlist.txt`
@@ -104,6 +108,8 @@ python3 exploit.py
 [+] word: ankhzljjgu
 Access granted! Here's your flag: THM{3nD_2_3nd_is_n0t_c0mpl1c4ted}
 ```
+
+![Terminal showing the exploit recovering the flag](images/03-flag.png)
 
 The valid plaintext (`ankhzljjgu`) was never something I had to "guess" — I
 simply spoke the application's own protocol using its own leaked key.
