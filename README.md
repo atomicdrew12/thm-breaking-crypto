@@ -13,6 +13,7 @@ exploited in a controlled lab, and how to fix it — mapped to
 | Lab | Topic | Status |
 |-----|-------|--------|
 | [Lab 3](lab3/README.md) | Hardcoded encryption key in client-side code | ✅ Complete |
+| [Lab 4](lab4/README.md) | AES-CBC bit-flipping (unauthenticated encryption) | ✅ Complete |
 
 *More labs added as I work through the room.*
 
